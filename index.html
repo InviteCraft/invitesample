@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+    <style>
+        :root {
+            /* Universal Girly Premium Palette */
+            --bg-color: #faf6f2;       
+            --env-color: #e6cecc;      
+            --env-dark: #d5b9b7;       
+            --env-inside: #caa8a5;     
+            --text-color: #403231;     
+            --gold: #d4af37;           
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+            padding: 10px;
+        }
+
+        /* Universal Responsive Scaling Container */
+        .envelope-container {
+            position: relative;
+            width: 90vw;
+            max-width: 440px;
+            aspect-ratio: 45 / 33; 
+            margin-top: 12vh; 
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: var(--env-dark);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            cursor: pointer;
+            border-radius: 0 0 8px 8px;
+        }
+
+        /* Inside Envelope Liner */
+        .envelope-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--env-inside);
+            border-radius: 0 0 8px 8px;
+            z-index: 1;
+        }
+
+        /* Responsive Envelope Flap */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 45vw solid transparent;
+            border-right: 45vw solid transparent;
+            border-top: 33vw solid var(--env-color);
+            transform-origin: top;
+            transition: transform 0.5s ease-in-out, z-index 0.2s ease-in-out;
+            z-index: 5;
+        }
+        @media(min-width: 440px) {
+            .flap {
+                border-left-width: 220px;
+                border-right-width: 220px;
+                border-top-width: 161px;
+            }
+        }
+
+        /* Front Pocket Layout */
+        .pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 45vw solid var(--env-color);
+            border-right: 45vw solid var(--env-color);
+            border-bottom: 33vw solid var(--env-color);
+            z-index: 4;
+            border-radius: 0 0 8px 8px;
+        }
+        @media(min-width: 440px) {
+            .pocket {
+                border-left-width: 220px;
+                border-right-width: 220px;
+                border-bottom-width: 161px;
+            }
+        }
+
+        /* Wedding Card: Setup with a persistent graphic image background */
+        .card {
+            position: absolute;
+            top: 5%;
+            left: 5%;
+            width: 90%;
+            height: 90%;
+            border: 2px solid var(--gold);
+            text-align: center;
+            color: var(--text-color);
+            box-shadow: 0 0 12px rgba(0,0,0,0.08);
+            z-index: 2;
+            overflow: hidden;
+
+            /* FIXED: Replaced hidden structures with a highly reliable open-source floral watercolor print */
+            background-image: url('./istockphoto-2171191284-612x612.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #fffaf7; /* Fallback tone */
+
+            /* Hidden state configurations */
+            transform: translateY(0) scale(0.96);
+            opacity: 0;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease-in-out;
+        }
+
+        /* Translucent Overlay Layer: Shields text layout elements for maximum legibility */
+        .card-inner-overlay {
+            width: 100%;
+            height: 100%;
+            /* semi-transparent white allows the background flowers to pop through beautifully */
+            background-color: rgba(255, 255, 255, 0.75); 
+            padding: 6% 4%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card h1 {
+            font-size: clamp(15px, 4.2vw, 20px);
+            font-weight: normal;
+            letter-spacing: 2px;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 2px;
+            display: inline-block;
+        }
+
+        .card p {
+            font-size: clamp(11px, 3vw, 13px);
+            line-height: 1.4;
+            font-style: italic;
+        }
+
+        .card .names {
+            font-size: clamp(22px, 6.5vw, 32px);
+            font-family: 'Brush Script MT', cursive, sans-serif;
+            margin: 1% 0;
+            color: #af8582;
+        }
+
+        /* Flexible Attendance Confirmation Button */
+        .rsvp-btn {
+            background-color: var(--text-color);
+            color: white;
+            border: none;
+            padding: clamp(8px, 2.2vw, 11px) clamp(16px, 4.8vw, 22px);
+            font-size: clamp(10px, 2.5vw, 11px);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        .rsvp-btn:hover {
+            background-color: var(--gold);
+            transform: scale(1.03);
+        }
+
+        /* Centered Interactive Wax Seal Button */
+        .seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: clamp(52px, 14vw, 64px);
+            height: clamp(52px, 14vw, 64px);
+            margin-top: -32px;
+            margin-left: -32px;
+            background-color: #b0817e;
+            border-radius: 50%;
+            z-index: 6;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: clamp(9px, 2.5vw, 11px);
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: opacity 0.3s, transform 0.3s;
+            border: 2px dashed rgba(255,255,255,0.3);
+        }
+
+        /* Micro-interactions Trigger States */
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .seal {
+            opacity: 0;
+            transform: scale(0.3);
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.open .card {
+            transform: translateY(-56%) scale(1.02);
+            opacity: 1;
+            z-index: 7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-container">
+        <div class="envelope-wrapper" onclick="toggleEnvelope(this)">
+            
+            <div class="flap"></div>
+            <div class="seal">TAP</div>
+            <div class="pocket"></div>
+            
+            <div class="card" onclick="stopPropagation(event)">
+                <!-- Content layer built over the background image -->
+                <div class="card-inner-overlay">
+                    <div>
+                        <h1>WEDDING INVITATION</h1>
+                        <p style="margin-top: 4px;">Together with their families</p>
+                        <div class="names">Jonathan & Eleanor</div>
+                        <p>Request the honor of your presence<br>at their wedding celebration</p>
+                    </div>
+                    
+                    <div>
+                        <p><strong>OCTOBER 10, 2026 AT 4:00 PM</strong></p>
+                        <p>The Grand Pavilion, Garden City</p>
+                    </div>
+
+                    <!-- Attendance Interface Entry Point -->
+                    <a href="./rsvp.html" target="_blank" class="rsvp-btn" onclick="confirmAttendance(event)">
+                        Tap to Confirm Attendance
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleEnvelope(element) {
+            element.classList.toggle('open');
+        }
+
+        function stopPropagation(event) {
+            event.stopPropagation();
+        }
+
+        function confirmAttendance(event) {
+            event.stopPropagation(); 
+            alert("Thank you! Your attendance confirmation page will open now.");
+        }
+    </script>
+</body>
+</html>

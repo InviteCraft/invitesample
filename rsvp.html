@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Attendance</title>
+    <style>
+        :root {
+            /* Elegant high-contrast premium text color definition */
+            --text-color: #261918;     
+            --accent-rose: rgba(243, 207, 206, 0.9); /* Solid tone for clear checked visibility */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            /* 1. PLACE YOUR BACKGROUND IMAGE HERE */
+            background-image: url('./istockphoto-2171191284-612x612.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-color: #faf6f2; 
+            
+            font-family: 'Georgia', serif;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* 2. THE CONTAINER IS NOW 100% TRANSPARENT: No background blocks, shadows, or blurs */
+        .rsvp-container {
+            background-color: transparent; 
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border: none;
+            box-shadow: none;
+            
+            width: 100%;
+            max-width: 460px;
+            padding: 40px 10px;
+            text-align: center;
+        }
+
+        /* 3. UNIVERSAL TEXT VISIBILITY SHADOWS: 
+           Adds a subtle outer white barrier around every letter so they are perfectly legible over light or dark colors */
+        h2 { 
+            font-size: 38px; 
+            font-weight: bold; 
+            letter-spacing: 3px; 
+            color: var(--text-color); 
+            margin-bottom: 8px; 
+            text-shadow: 0 0 10px #ffffff, 0 0 5px #ffffff, 0 0 2px #ffffff;
+        }
+        
+        .subtitle { 
+            font-size: 15px; 
+            font-style: italic; 
+            color: var(--text-color);
+            font-weight: bold;
+            margin-bottom: 45px; 
+            text-shadow: 0 0 10px #ffffff, 0 0 5px #ffffff, 0 0 2px #ffffff;
+        }
+        
+        .form-group { text-align: left; margin-bottom: 30px; }
+        
+        label {
+            display: block;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            font-weight: bold;
+            color: var(--text-color);
+            text-shadow: 0 0 10px #ffffff, 0 0 5px #ffffff, 0 0 2px #ffffff;
+        }
+
+        /* 4. TRANSLUCENT INPUT FIELD (Bottom Line Frame Style) */
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 4px;
+            border: none;
+            border-bottom: 2.5px solid var(--text-color); 
+            background-color: transparent; 
+            font-family: 'Georgia', serif;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-color);
+            border-radius: 0;
+            text-shadow: 0 0 10px #ffffff, 0 0 5px #ffffff;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-bottom-color: rgba(0,0,0,0.5);
+        }
+
+        input[type="text"]::placeholder {
+            color: var(--text-color);
+            opacity: 0.6;
+            font-style: italic;
+        }
+
+        /* 5. SELECTION BUTTON TILES (Slight backdrop fill prevents overlap conflicts) */
+        .radio-group { display: flex; gap: 20px; margin-top: 5px; }
+        .radio-label {
+            flex: 1; 
+            display: block; 
+            text-align: center; 
+            background-color: rgba(255, 255, 255, 0.7); /* Translucent inside fill keeps characters completely legible */
+            border: 2px solid var(--text-color); 
+            padding: 16px 10px; 
+            border-radius: 8px; 
+            cursor: pointer;
+            font-size: 13px; 
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-color);
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        input[type="radio"] { display: none; }
+        
+        input[type="radio"]:checked + .radio-label {
+            background-color: var(--accent-rose); 
+            border-color: var(--text-color);
+            transform: scale(1.02);
+        }
+
+        /* 6. SUBMIT BUTTON DESIGN */
+        .submit-btn {
+            width: 100%; 
+            background-color: var(--text-color); 
+            color: #ffffff; 
+            border: 2px solid var(--text-color); 
+            padding: 16px; 
+            font-size: 13px; 
+            letter-spacing: 2px; 
+            text-transform: uppercase;
+            font-weight: bold;
+            font-family: 'Georgia', serif; 
+            cursor: pointer; 
+            margin-top: 15px;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .submit-btn:hover { 
+            background-color: rgba(255, 255, 255, 0.8); 
+            color: var(--text-color); 
+        }
+        
+        .submit-btn:disabled { 
+            opacity: 0.4; 
+            cursor: not-allowed; 
+        }
+
+        /* End Screen Success Message styles */
+        .success-panel { padding: 20px 0; display: none; }
+        .success-panel h2 { font-size: 38px; margin-bottom: 15px; }
+        .success-panel p { 
+            font-size: 18px; 
+            font-weight: bold; 
+            font-style: italic; 
+            line-height: 1.6; 
+            text-shadow: 0 0 10px #ffffff, 0 0 5px #ffffff, 0 0 2px #ffffff;
+        }
+        .flower-icon { 
+            font-size: 40px; 
+            margin-bottom: 15px; 
+            color: #b58986; 
+            text-shadow: 0 0 10px #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="rsvp-container">
+        <form id="rsvpForm">
+            <h2>Celebrate With Us </h2>
+            <p class="subtitle">Please respond by September 1, 2026</p>
+
+            <div class="form-group">
+                <label for="guestName">Your Full Name</label>
+                <input type="text" id="guestName" required placeholder="Type your name here...">
+            </div>
+
+            <div class="form-group">
+                <label>Will you attend?</label>
+                <div class="radio-group">
+                    <input type="radio" name="Attendance" id="attending" value="Joyfully Accept" checked>
+                    <label for="attending" class="radio-label">Joyfully<br>Accept</label>
+
+                    <input type="radio" name="Attendance" id="declining" value="Regretfully Decline">
+                    <label for="declining" class="radio-label">Regretfully<br>Decline</label>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Submit Response</button>
+        </form>
+
+        <div class="success-panel" id="successPanel">
+            <div class="flower-icon">✿</div>
+            <h2>Thank You!</h2>
+            <p id="successText">We appreciate you letting us know.</p>
+        </div>
+    </div>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbw8qy90xqOXwZg-mzOuqgsDx8M9b664mhIyBxabL94VAsMVVdMZ-GSn1nomHKp2KhMA3w/exec';
+        
+        const form = document.getElementById('rsvpForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Saving Response...';
+
+            const nameValue = document.getElementById('guestName').value;
+            const attendingValue = document.querySelector('input[name="Attendance"]:checked').value;
+
+            const payload = {
+                "GuestName": nameValue,
+                "Guest Name": nameValue,
+                "Attendance": attendingValue
+            };
+
+            fetch(scriptURL, { 
+                method: 'POST', 
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain' },
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                if(document.getElementById('declining').checked) {
+                    document.getElementById('successText').innerText = `${nameValue}, we appreciate you letting us know.`;
+                } else {
+                    document.getElementById('successText').innerText = `${nameValue}, your confirmation has been registered!`;
+                }
+                document.getElementById('rsvpForm').style.display = 'none';
+                document.getElementById('successPanel').style.display = 'block';
+            })
+            .catch(error => {
+                alert('Submission error, please check connection.');
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Submit Response';
+                console.error('Error!', error.message);
+            });
+        });
+    </script>
+</body>
+</html>
